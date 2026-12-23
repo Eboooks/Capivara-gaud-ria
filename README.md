@@ -8,7 +8,9 @@ Jogo incremental (estilo Cookie Clicker) com uma capivara vestida de gaúcho. Em
 
 ## Publicação
 
-O arquivo `vercel.json` já deixa o repositório pronto para o Vercel: não tem build, ele só serve a pasta `www`.
+O site é publicado no GitHub Pages a cada envio para `main` (fluxo **Publicar site**). Endereço: https://eboooks.github.io/Capivara-gaud-ria/
+
+O `vercel.json` também deixa o repositório pronto para o Vercel: não tem build, ele só serve a pasta `www`.
 
 ## Rodar no computador
 
