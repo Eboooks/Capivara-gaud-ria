@@ -1,0 +1,7 @@
+{
+  "appId": "br.capivara.gauderia",
+  "appName": "Capivara Gauderia",
+  "webDir": "www",
+  "backgroundColor": "#1d2a63",
+  "android": { "allowMixedContent": false }
+}

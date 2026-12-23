@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d2a63">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Capivara">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<title>Capivara Gaudéria</title>
+<meta name="claude:search" content="Jogo incremental em português no estilo Cookie Clicker. Clique na capivara pilchada de gaúcho para cevar mates, compre construções e melhorias, pegue pinhões dourados, encha a roda de mate, espante chimangos e faça tropeadas de prestígio para acender uma constelação de 228 melhorias. Pampa animado com dia, noite e tempo (garoa, geada, neblina, minuano), horta da vó, presente do dia, cavalos e pássaros.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="jogo">
+  <section class="campo" aria-label="Campo">
+    <canvas id="paisagem" aria-hidden="true"></canvas>
+    <header class="placa">
+      <h1>Capivara Gaudéria</h1>
+      <input id="nomeEstancia" type="text" maxlength="30" aria-label="Nome da tua estância">
+      <p class="placar"><span id="saldo">0</span> <small id="saldoNome">mates</small></p>
+      <p class="taxa"><span><span id="porSegundo">0</span> por segundo</span> · <span><span id="porClique">1</span> por clique</span></p>
+      <p id="rapaduras" hidden></p>
+    </header>
+    <div class="desafioAtivo" id="desafioAtivo" hidden><span></span><i><b></b></i><button type="button" id="largarDesafio">Largar</button></div>
+    <div class="atalhos">
+      <button type="button" id="presenteDia" class="presenteDia" hidden aria-label="Ver o presente do dia" title="Presente do dia">🎁</button>
+      <button type="button" id="abrirRoupas" aria-label="Abrir o guarda-roupa" title="Guarda-roupa">👕</button>
+      <button type="button" id="gaita" aria-pressed="false" aria-label="Ligar a música de gaita" title="Música">🪗</button>
+      <button type="button" id="abrirMenu" aria-label="Abrir o menu inicial" title="Menu">☰</button>
+    </div>
+    <button type="button" id="clima" class="clima" aria-label="Ver o tempo no pampa"><span id="climaIcone" aria-hidden="true">🌤️</span><small id="climaTempo">0:00</small></button>
+    <div class="bonus" id="bonus" hidden></div>
+    <div class="palco" id="palco">
+      <button id="capivara" type="button" aria-label="Fazer carinho na capivara e cevar mate">
+<svg aria-hidden="true" viewBox="0 0 400 430">
+<ellipse cx="200" cy="408" rx="140" ry="16" fill="#1c2b14" opacity=".3"/>
+<g stroke="#3a2313" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <!-- botas e esporas -->
+  <path d="M128 352h54v40c0 12-8 16-20 16h-48c-10 0-12-18 2-21l12-4z" fill="#2b1d16"/>
+  <path d="M272 352h-54v40c0 12 8 16 20 16h48c10 0 12-18-2-21l-12-4z" fill="#2b1d16"/>
+  <g fill="#d9dee2" stroke-width="3"><path d="M106 396l-12-9 3 12-11 4 12 4-1 11 9-9z"/><path d="M294 396l12-9-3 12 11 4-12 4 1 11-9-9z"/></g>
+  <g class="corpo">
+  <!-- bombacha -->
+  <path d="M132 272h136c26 22 34 66 6 92h-62l-12-34-12 34h-62c-28-26-20-70 6-92z" style="fill:var(--bombacha,#2f5d46)"/>
+  <path d="M150 292c-12 18-14 44-6 62M250 292c12 18 14 44 6 62" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="4"/>
+  <!-- tronco: camisa -->
+  <path d="M126 196c20-22 128-22 148 0 12 24 14 58 4 90H122c-10-32-8-66 4-90z" fill="#f6f3ea"/>
+  <!-- colete -->
+  <path d="M126 196c10-10 27-15 43-16l12 106h-59c-10-32-8-66 4-90z" fill="#4a2c1a"/>
+  <path d="M274 196c-10-10-27-15-43-16l-12 106h59c10-32 8-66-4-90z" fill="#4a2c1a"/>
+  <!-- guaiaca -->
+  <path d="M120 270h160l-3 26H123z" fill="#8a5a2b"/>
+  <rect x="180" y="265" width="40" height="36" rx="8" fill="#e9c24a"/>
+  <circle cx="200" cy="283" r="7" fill="#8a5a2b" stroke-width="3"/>
+  <g fill="#e9c24a" stroke-width="2"><circle cx="144" cy="283" r="5"/><circle cx="163" cy="283" r="5"/><circle cx="237" cy="283" r="5"/><circle cx="256" cy="283" r="5"/></g>
+  <!-- braço esquerdo apoiado -->
+  <path d="M128 200c-30 14-46 48-42 74 3 17 28 20 34 4 3-20 12-34 28-44z" fill="#f6f3ea"/>
+  <ellipse cx="101" cy="280" rx="20" ry="17" fill="#8d5f38"/>
+  <path d="M93 288v8M103 290v8" fill="none" stroke-width="3"/>
+  <!-- cabeça -->
+  <g class="orelha e"><path d="M129 72c-18-6-22-34-4-40 16-4 30 10 28 30z" fill="#8d5f38"/><path d="M130 45c8 0 14 7 14 15" fill="none" stroke="#c98f68" stroke-width="7"/></g>
+  <g class="orelha d"><path d="M271 72c18-6 22-34 4-40-16-4-30 10-28 30z" fill="#8d5f38"/><path d="M270 45c-8 0-14 7-14 15" fill="none" stroke="#c98f68" stroke-width="7"/></g>
+  <path d="M200 46c-58 0-82 24-86 62-3 28 2 44 6 58 6 32 34 46 80 46s74-14 80-46c4-14 9-30 6-58-4-38-28-62-86-62z" fill="#a87447"/>
+  <!-- focinho -->
+  <path d="M200 124c-42 0-66 14-66 40 0 30 28 46 66 46s66-16 66-46c0-26-24-40-66-40z" fill="#7d5030"/>
+  <path d="M165 143c5-9 17-10 20-2-6 1-11 5-13 11-5 0-8-4-7-9zM235 143c-5-9-17-10-20-2 6 1 11 5 13 11 5 0 8-4 7-9z" fill="#3a2313" stroke-width="3"/>
+  <path d="M200 160v14M172 180c9 10 20 10 28-6 8 16 19 16 28 6" fill="none" stroke-width="4"/>
+  <!-- olhos semicerrados de quem tá tranquilo -->
+  <g class="olhos" stroke="none"><ellipse cx="145" cy="108" rx="11" ry="9" fill="#24150b"/><ellipse cx="255" cy="108" rx="11" ry="9" fill="#24150b"/><circle cx="149" cy="108" r="3" fill="#fff"/><circle cx="259" cy="108" r="3" fill="#fff"/></g>
+  <!-- caras: contente (clicando, segurando, bônus) e de espanto (cevada certeira) -->
+  <g class="felizes" stroke="none"><path d="M133 112q12-17 24 0M243 112q12-17 24 0" fill="none" stroke="#24150b" stroke-width="6.5" stroke-linecap="round"/><ellipse cx="128" cy="142" rx="13" ry="7.5" fill="#e87a6b" opacity=".55"/><ellipse cx="272" cy="142" rx="13" ry="7.5" fill="#e87a6b" opacity=".55"/></g>
+  <g class="assustados" stroke="none"><circle cx="145" cy="108" r="15" fill="#fff" stroke="#24150b" stroke-width="3"/><circle cx="255" cy="108" r="15" fill="#fff" stroke="#24150b" stroke-width="3"/><circle cx="147" cy="110" r="6.5" fill="#24150b"/><circle cx="257" cy="110" r="6.5" fill="#24150b"/><ellipse cx="200" cy="186" rx="26" ry="14" fill="#7d5030"/><ellipse cx="200" cy="189" rx="9" ry="11" fill="#3a1a10"/></g>
+  <path d="M130 101c10-7 22-7 31-1M270 101c-10-7-22-7-31-1" fill="none" stroke-width="7"/>
+  <!-- chapéus (só um aparece por vez) -->
+  <g data-chapeu="aba">
+    <path d="M121 76c4 76 28 134 79 138 51-4 75-62 79-138" fill="none" stroke="#1d1410" stroke-width="4"/>
+    <circle cx="200" cy="215" r="7" fill="#1d1410"/>
+    <path d="M144 58c0-42 18-52 33-50 10 2 16 7 23 7s13-5 23-7c15-2 33 8 33 50z" fill="#2a221e"/>
+    <path d="M145 34c34 8 76 8 110 0v17c-34 8-76 8-110 0z" fill="#c5332b"/>
+    <path d="M82 70c4-16 54-22 118-22s114 6 118 22c-6 14-56 12-118 12S88 84 82 70z" fill="#2a221e"/>
+  </g>
+  <g data-chapeu="boina" hidden>
+    <path d="M112 66c-4-36 42-52 92-50 46 2 88 20 84 44-34 16-146 20-176 6z" fill="#27324f"/>
+    <path d="M134 68c38 8 96 8 132 0l-2 12c-36 8-92 8-128 0z" fill="#151c30"/>
+    <path d="M204 17l5-13" fill="none" stroke-width="7"/>
+  </g>
+  <g data-chapeu="palha" hidden>
+    <path d="M121 76c4 76 28 134 79 138 51-4 75-62 79-138" fill="none" stroke="#8a6a2c" stroke-width="4"/>
+    <circle cx="200" cy="215" r="7" fill="#c9a24a"/>
+    <path d="M142 62c-2-44 24-56 58-56s60 12 58 56z" fill="#e7c568"/>
+    <path d="M143 42c34 8 80 8 114 0l1 16c-34 8-82 8-116 0z" fill="#2f7d46"/>
+    <path d="M64 72c10-20 68-24 136-24s126 4 136 24c-18 18-70 14-136 14S82 90 64 72z" fill="#e7c568"/>
+    <path d="M92 72c60 8 156 8 216 0" fill="none" stroke="#b8913c" stroke-width="3"/>
+  </g>
+  <g data-chapeu="gorro" hidden>
+    <path d="M132 60c4-42 34-56 72-52 42 5 70 30 98 76l-24 8c-14-24-28-36-40-40l20 14z" fill="#c5332b"/>
+    <path d="M124 56c40-12 112-12 152 0l2 24c-48-10-108-10-156 0z" fill="#fff"/>
+    <circle cx="296" cy="94" r="18" fill="#fff"/>
+  </g>
+  <g data-chapeu="coroa" hidden>
+    <path d="M138 64l-12-54 40 28 34-36 34 36 40-28-12 54z" fill="#f2c230"/>
+    <path d="M138 64c40 8 84 8 124 0v14c-40 8-84 8-124 0z" fill="#d9a21c"/>
+    <g fill="#c5332b" stroke-width="3"><circle cx="200" cy="44" r="8"/><circle cx="163" cy="52" r="5"/><circle cx="237" cy="52" r="5"/></g>
+  </g>
+  <g data-chapeu="couro" hidden>
+    <path d="M144 62c-2-40 20-52 56-52s58 12 56 52z" fill="#7a4a24"/>
+    <path d="M143 42c34 8 80 8 114 0l1 15c-34 8-82 8-116 0z" fill="#3a2313"/>
+    <path d="M58 72c10-22 70-26 142-26s132 4 142 26c-18 18-72 14-142 14S76 90 58 72z" fill="#8a5a2b"/>
+    <path d="M86 74c64 8 164 8 228 0" fill="none" stroke="#4a2c1a" stroke-width="3" stroke-dasharray="7 6"/>
+    <path d="M121 76c4 76 28 134 79 138 51-4 75-62 79-138" fill="none" stroke="#3a2313" stroke-width="4"/>
+  </g>
+  <g data-chapeu="quepe" hidden>
+    <path d="M122 66c-4-34 28-52 78-52s82 18 78 52c-24 10-132 10-156 0z" fill="#8d2f2f"/>
+    <path d="M122 66c28 12 128 12 156 0l2 14c-30 12-130 12-160 0z" fill="#e7c568"/>
+    <path d="M110 80c30 18 150 18 180 0l6 10c-34 24-158 24-192 0z" fill="#2a221e"/>
+    <path d="M200 30l4 9 10 1-8 7 2 10-8-5-8 5 2-10-8-7 10-1z" fill="#f2c230" stroke-width="2"/>
+  </g>
+  <g data-chapeu="estrelado" hidden>
+    <path d="M132 66c8-40 28-62 68-76 40 14 60 36 68 76z" fill="#27244f"/>
+    <path d="M110 70c40 12 140 12 180 0l4 12c-44 14-144 14-188 0z" fill="#3b3680"/>
+    <g fill="#ffd23a" stroke-width="2"><path d="M178 40l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/><path d="M224 28l2 5 5 1-4 4 1 5-4-3-4 3 1-5-4-4 5-1z"/><path d="M212 56l2 5 5 1-4 4 1 5-4-3-4 3 1-5-4-4 5-1z"/></g>
+    <path d="M200 -4l5 12 13 2-10 9 3 13-11-7-11 7 3-13-10-9 13-2z" fill="#ffd23a" stroke-width="2"/>
+  </g>
+  <!-- lenço -->
+  <path d="M146 196c30 20 78 20 108 0l-12 30-28 8 16 46-30-20-30 20 16-46-28-8z" style="fill:var(--lenco-cor,#c5332b)"/>
+  <circle cx="200" cy="227" r="13" style="fill:var(--lenco-no,#a3241e)"/>
+  <!-- braço direito com a cuia -->
+  <path d="M272 200c30 14 42 44 34 70-8 22-34 28-54 18l8-28c14 4 22-2 20-14-2-10-10-18-22-24z" fill="#f6f3ea"/>
+  <path d="M254 214l-14-42" fill="none" stroke="#d9dee2" stroke-width="9"/>
+  <path d="M242 178l-6-16" fill="none" stroke="#3a2313" stroke-width="12"/>
+  <path d="M231 236h52c10 18 8 52-10 64-10 6-22 6-32 0-18-12-20-46-10-64z" fill="#6f7f2e"/>
+  <ellipse cx="257" cy="236" rx="29" ry="10" fill="#d9dee2"/>
+  <ellipse cx="256" cy="235" rx="20" ry="6" fill="#7ea03a" stroke-width="3"/>
+  <path d="M231 260c16 8 36 8 52 0" fill="none" stroke="#e9c24a" stroke-width="5"/>
+  <ellipse cx="260" cy="280" rx="24" ry="16" fill="#8d5f38"/>
+  <path d="M247 274v13M258 276v15" fill="none" stroke-width="3"/>
+  <g class="vapor" fill="none" stroke="#fff" stroke-width="5"><path d="M262 222c-9-12 9-20 0-34"/><path d="M278 226c-9-10 8-18 0-30"/><path d="M247 220c-7-10 7-14 1-26"/></g>
+  </g>
+</g>
+</svg>
+      </button>
+      <button id="boitata" type="button" hidden aria-label="Pegar o Boitatá">
+        <svg viewBox="0 0 160 60" aria-hidden="true">
+          <path d="M8 36c16-22 30 10 48-6s28 14 46-2 24-8 36-8" fill="none" stroke="#ff5a1f" stroke-width="15" stroke-linecap="round" opacity=".55"/>
+          <path d="M8 36c16-22 30 10 48-6s28 14 46-2 24-8 36-8" fill="none" stroke="#ffb320" stroke-width="9" stroke-linecap="round"/>
+          <path d="M8 36c16-22 30 10 48-6s28 14 46-2 24-8 36-8" fill="none" stroke="#fff3a0" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 9"/>
+          <ellipse cx="141" cy="20" rx="14" ry="11" fill="#ffb320" stroke="#c2410c" stroke-width="2.5"/>
+          <circle cx="146" cy="17" r="3.5" fill="#5a1500"/><path d="M155 23l5 3-6 1" fill="none" stroke="#ff5a1f" stroke-width="2"/>
+          <path d="M132 11l-4-9 10 6 3-8 5 10" fill="#ff7a2b"/>
+        </svg>
+      </button>
+      <button id="presente" type="button" hidden aria-label="Abrir o presente de Natal">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><g stroke="#3a2313" stroke-width="3" stroke-linejoin="round"><path d="M8 24h40v28H8z" fill="#c5332b"/><path d="M5 16h46v10H5z" fill="#e0483e"/><path d="M24 16h8v36h-8z" fill="#f2c230"/><path d="M28 16c-4-14-20-12-14-2 3 4 14 2 14 2zM28 16c4-14 20-12 14-2-3 4-14 2-14 2z" fill="#f2c230"/></g></svg>
+      </button>
+      <button id="balao" type="button" hidden aria-label="Ouvir um causo">Tem causo!</button>
+      <button id="pinhao" type="button" hidden aria-label="Pegar o pinhão dourado">
+        <svg viewBox="0 0 48 64" aria-hidden="true"><path d="M24 2c14 14 22 28 20 42-2 12-10 18-20 18S6 56 4 44C2 30 10 16 24 2z" fill="#ffcf2b" stroke="#8a5a00" stroke-width="3"/><path d="M24 2c5 9 8 15 8 20H16c0-5 3-11 8-20z" fill="#8a5a00"/><path d="M13 36c1-6 4-10 7-13" fill="none" stroke="#fff6c4" stroke-width="5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="roda" id="roda" hidden><span>Roda de mate</span><i><b></b></i><strong>x1</strong></div>
+    <p class="causo" id="causo"></p>
+  </section>
+
+  <section class="painel" aria-label="Painel">
+    <nav role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-aba="loja"><span class="ic" aria-hidden="true">🛒</span><span>Loja</span></button>
+      <button type="button" role="tab" aria-selected="false" data-aba="jogos" id="abaJogos"><span class="ic" aria-hidden="true">🎲</span><span>Jogos</span></button>
+      <button type="button" role="tab" aria-selected="false" data-aba="tropeada" id="abaTropeada"><span class="ic" aria-hidden="true">🐎</span><span>Tropeada</span></button>
+      <button type="button" role="tab" aria-selected="false" data-aba="conquistas"><span class="ic" aria-hidden="true">🏆</span><span>Conquistas</span></button>
+      <button type="button" role="tab" aria-selected="false" data-aba="mais"><span class="ic" aria-hidden="true">⚙️</span><span>Mais</span></button>
+      <span id="saldoMini" aria-hidden="true"></span>
+    </nav>
+
+    <div data-painel="loja" class="rola">
+      <h2>Melhorias</h2>
+      <button type="button" class="acao" id="comprarTudo" hidden>Comprar tudo que der</button>
+      <div id="melhorias" class="cartoes"></div>
+      <p id="semMelhorias" class="nota">Compre construções e ceve mais mate para liberar melhorias.</p>
+      <p id="maisMelhorias" class="nota"></p>
+      <h2>Construções</h2>
+      <div class="capataz" id="capataz" hidden>
+        <button type="button" id="ligarCapataz" aria-pressed="false">Capataz: desligado</button>
+        <label><input type="checkbox" id="capatazMelhorias" checked> compra melhorias também</label>
+      </div>
+      <div class="modos">
+        <span><button type="button" data-modo="comprar">Comprar</button><button type="button" data-modo="vender">Vender</button></span>
+        <span><button type="button" data-lote="1">1</button><button type="button" data-lote="10">10</button><button type="button" data-lote="100">100</button><button type="button" data-lote="max">Máx.</button></span>
+      </div>
+      <ul id="loja" class="loja"></ul>
+    </div>
+
+    <div data-painel="jogos" class="rola" hidden>
+      <h2>Horta da Vó</h2>
+      <div id="horta" class="horta"></div>
+      <h2>Minijogos</h2>
+      <p>Cada jogo abre com <b>1 rapadura</b> e depois de jogado precisa descansar um pouco.</p>
+      <p class="nota" id="jogosAviso">A primeira rapadura chega quando tu passar de 10 milhões de mates cevados.</p>
+      <div id="jogos" class="cartoes"></div>
+    </div>
+
+    <div data-painel="tropeada" class="rola" hidden>
+      <h2>Tropeada</h2>
+      <p>Parta em tropeada para recomeçar do zero e voltar mais forte. Cada nível novo dá <b>+1% de produção</b> para sempre e <b>1 espora</b>, e toda tropeada paga mais <b>2 esporas</b> de bônus.</p>
+      <p class="nota">Ficam contigo: conquistas, esporas, estrelas e rapaduras. Saem: mates, construções e melhorias.</p>
+      <dl class="grade">
+        <dt>Nível atual</dt><dd id="nivel">0</dd>
+        <dt>Níveis que ganharia agora</dt><dd id="ganho">0</dd>
+        <dt>Esporas que ganharia agora</dt><dd id="ganhoEsporas">0</dd>
+        <dt>Mates até o próximo nível</dt><dd id="falta">0</dd>
+      </dl>
+      <button type="button" class="acao grande" id="tropear">Partir em tropeada</button>
+      <h2>Constelação do pampa</h2>
+      <button type="button" class="cartaoCeu" id="verCeu"><b>Abrir a constelação</b><span><span id="esporas">0</span> <span id="esporasNome">esporas</span> para gastar</span><span id="resumoEstrelas"></span></button>
+      <h2>Desafios</h2>
+      <p class="nota" id="desafiosNota">Um desafio é uma tropeada com regra. Vencendo, o prêmio fica contigo pra sempre.</p>
+      <div id="desafios" class="cartoes"></div>
+    </div>
+
+    <div data-painel="conquistas" class="rola" hidden>
+      <h2>Conquistas <small id="contaConquistas"></small></h2>
+      <p>Tradição: <b id="tradicao">0%</b>. Os cuscos transformam tradição em produção.</p>
+      <ul id="conquistas" class="conquistas"></ul>
+    </div>
+
+    <div data-painel="mais" class="rola" hidden>
+      <h2>Números</h2>
+      <dl id="numeros" class="grade"></dl>
+      <h2>Opções</h2>
+      <div class="opcoes">
+        <button type="button" id="som">Som: ligado</button>
+        <button type="button" id="movimento">Animações: ligadas</button>
+        <button type="button" id="segurar">Segurar para cevar: ligado</button>
+        <button type="button" id="festa">Natal: automático</button>
+      </div>
+      <div class="opcoes">
+        <button type="button" id="abrirMenu2">☰ Menu inicial</button>
+      </div>
+      <h2>Progresso</h2>
+      <p class="nota" id="estadoSave">O jogo salva sozinho neste navegador.</p>
+      <textarea id="codigo" rows="3" aria-label="Código do progresso" placeholder="Cole aqui um código para importar"></textarea>
+      <div class="opcoes">
+        <button type="button" id="exportar">Exportar</button>
+        <button type="button" id="importar">Importar</button>
+        <button type="button" id="apagar">Apagar progresso</button>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="inicio" class="inicio" role="dialog" aria-modal="true" aria-labelledby="inicioTitulo" hidden>
+  <div class="inicioCeu" aria-hidden="true"></div>
+  <div class="inicioMiolo">
+    <div class="inicioBicho" id="inicioBicho" aria-hidden="true"></div>
+    <h1 id="inicioTitulo">Capivara Gaudéria</h1>
+    <p class="inicioSub" id="inicioResumo"></p>
+    <div class="inicioBotoes">
+      <button type="button" id="btnJogar" class="inicioGrande">Jogar</button>
+      <button type="button" id="btnContinuar" class="inicioGrande" hidden>Continuar</button>
+      <button type="button" id="btnNovo" hidden>Novo jogo</button>
+      <button type="button" id="btnConfig">Configurações</button>
+      <button type="button" id="btnComoJogar">Como jogar</button>
+    </div>
+  </div>
+</div>
+<div id="constelacao" class="ceu" role="dialog" aria-modal="true" aria-labelledby="tituloCeu" hidden>
+  <svg id="ceuSvg" aria-label="Constelação de melhorias eternas"></svg>
+  <header>
+    <h2 id="tituloCeu">Constelação do pampa</h2>
+    <p><b id="ceuEsporas">0</b> esporas · <span id="ceuAcesas"></span></p>
+  </header>
+  <div class="zoom"><button type="button" id="mais" aria-label="Aproximar">+</button><button type="button" id="menos" aria-label="Afastar">−</button></div>
+  <footer>
+    <div class="ficha">
+      <small id="estrelaRamo"></small>
+      <h3 id="estrelaNome"></h3>
+      <p id="estrelaTexto"></p>
+      <button type="button" id="acender">Acender</button>
+    </div>
+    <button type="button" id="fecharCeu">Voltar pro campo</button>
+  </footer>
+</div>
+<dialog id="janela" aria-labelledby="janelaTitulo">
+  <h2 id="janelaTitulo"></h2>
+  <div id="janelaCorpo"></div>
+  <button type="button" id="janelaFechar">Voltar pro campo</button>
+</dialog>
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="rules.js"></script>
+<script src="icones.js"></script>
+<script src="som.js"></script>
+<script src="janela.js"></script>
+<script src="inicio.js"></script>
+<script src="tutorial.js"></script>
+<script src="paisagem.js"></script>
+<script src="constelacao.js"></script>
+<script src="eventos.js"></script>
+<script src="minijogos.js"></script>
+<script src="roupas.js"></script>
+<script src="clima.js"></script>
+<script src="horta.js"></script>
+<script src="diario.js"></script>
+<script src="game.js"></script>
+<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
+</body>
+</html>
